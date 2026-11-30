@@ -10,6 +10,14 @@
 
   --admin-green-light: #a2c443;
   --admin-green: #409d48;
+  /* Shared ServiceIcon gradients are also used in the isolated admin layout. */
+  --icon-purple: #b06fd1;
+  --icon-blue: #4fa3e8;
+  --icon-cyan: #4fd6e8;
+  --icon-green: #7bd35f;
+  --icon-yellow: #ffd54f;
+  --icon-orange: #ffab5e;
+  --icon-red: #ff6b6b;
   --grad-purple: var(--admin-green);
   --grad-blue: var(--admin-green);
   --grad-cyan: var(--admin-green-light);

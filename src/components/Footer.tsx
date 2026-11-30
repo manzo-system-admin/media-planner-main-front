@@ -9,8 +9,7 @@ export default function Footer({ dict, socialLinks }: { dict: Dictionary; social
   return <footer className={styles.footer}>
     <div className={styles.topRow}>
       <Link href="/th" className={styles.brand} aria-label="Media Planner หน้าหลัก">
-        <Image src="/images/site-wordmark-white.png" alt="Media" width={142} height={98} />
-        <span>PLANNER</span>
+        <Image src="/images/media-planner-wordmark-ci.png" alt="Media Planner" width={665} height={154} />
       </Link>
       <div className={styles.socials}>{links.map((social) => <a key={social.name} href={social.href} className={styles.socialIcon} aria-label={social.label || social.name}><SocialIcon name={social.name} /></a>)}</div>
     </div>

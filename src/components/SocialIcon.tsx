@@ -19,11 +19,20 @@ const BRAND_PATHS: Record<string, ReactNode> = {
   ),
 };
 
+const BRAND_COLORS: Record<string, string> = {
+  Facebook: "#0866FF",
+  YouTube: "#FF0000",
+  TikTok: "#000000",
+  Line: "#06C755",
+  LINE: "#06C755",
+  X: "#000000",
+};
+
 export default function SocialIcon({ name, size = 16 }: { name: string; size?: number }) {
   const glyph = BRAND_PATHS[name];
   if (!glyph) return <>{name}</>;
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" color={BRAND_COLORS[name] ?? "currentColor"} aria-hidden="true">
       {glyph}
     </svg>
   );

@@ -96,12 +96,8 @@
 .valueImage {
   position: relative;
   min-height: 0;
-  aspect-ratio: 1.95 / 1;
-  overflow: hidden;
-  border: 1px solid rgba(162, 196, 67, .2);
-  border-radius: 8px;
-  background: linear-gradient(135deg, rgba(162, 196, 67, .12), rgba(12, 27, 25, .8));
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .28);
+  aspect-ratio: 1 / 1;
+  overflow: visible;
 }
 .valueImage img { object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
 .valueImage:hover img { transform: scale(1.045); }
@@ -177,7 +173,7 @@
   .visionCopy, .missionCopy { margin-inline: 0; justify-self: stretch; text-align: left; }
   .reverse .valueImage { order: 2; }
   .reverse .valueCopy { order: 1; }
-  .valueImage { min-height: 0; aspect-ratio: 1.65 / 1; }
+  .valueImage { min-height: 0; aspect-ratio: 1 / 1; }
   .valueCopy h2 { margin: 6px 0; font-size: clamp(34px, 9vw, 44px); }
   .valueCopy p { font-size: 14px; line-height: 1.65; }
   .valueCopy p + p { margin-top: 16px; }

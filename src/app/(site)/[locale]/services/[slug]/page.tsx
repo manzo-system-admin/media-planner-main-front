@@ -6,12 +6,14 @@ import { notFound } from "next/navigation";
 import ContentSheet from "@/components/ContentSheet";
 import NotFoundView from "@/components/NotFoundView";
 import ServiceIcon from "@/components/ServiceIcon";
+import ServiceImageCarousel from "@/components/ServiceImageCarousel";
 import styles from "./page.module.css";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getServiceBySlug, getServiceList } from "@/lib/cms/services";
 import type { Service } from "@/lib/dictionaries/types";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { getServiceIconAsset } from "@/lib/cms/serviceIcons";
 
 export const dynamic = "force-dynamic";
 
@@ -96,6 +98,7 @@ export default async function ServiceDetailPage({
   });
   const highlightsTitle = locale === "th" ? "สิ่งที่ได้รับจากบริการ" : services.highlightsTitle;
   const highlightItems = service.highlights.length > 0 ? service.highlights : service.summary ? [service.summary] : [];
+  const serviceImages = service.images?.length ? service.images : service.image ? [service.image] : [];
 
   return (
     <ContentSheet>
@@ -106,7 +109,7 @@ export default async function ServiceDetailPage({
           </h1>
           <div className={styles.mainGrid}>
             <div className={styles.detailImage} data-reveal data-reveal-repeat>
-              {service.image ? <Image src={service.image} alt={service.title} fill sizes="(max-width: 780px) 100vw, 42vw" priority /> : <div className={styles.imageFallback} aria-hidden="true" />}
+              {serviceImages.length ? <ServiceImageCarousel images={serviceImages} title={service.title} /> : <div className={styles.imageFallback} aria-hidden="true" />}
             </div>
             <p className={styles.description} data-reveal data-reveal-repeat>{descriptionText}</p>
           </div>
@@ -117,7 +120,7 @@ export default async function ServiceDetailPage({
             <h2 className={styles.relatedTitle} data-reveal data-reveal-repeat>{services.relatedTitle}</h2>
             <div className={styles.relatedGrid}>
               {relatedServices.map((item, index) => {
-                const icon = serviceKey(item);
+                const icon = getServiceIconAsset(item);
                 const active = item.slug === service.slug;
                 return (
                   <Link
@@ -130,7 +133,7 @@ export default async function ServiceDetailPage({
                     style={{ "--related-index": index } as CSSProperties}
                   >
                     <span className={styles.relatedIcon}>
-                      {icon ? <Image src={serviceIcons[icon]} alt="" aria-hidden="true" width={30} height={30} /> : <ServiceIcon icon={item.icon} gradient={item.gradient} size={25} />}
+                      {icon ? <Image src={icon} alt="" aria-hidden="true" width={30} height={30} /> : <ServiceIcon icon={item.icon} gradient={item.gradient} size={25} />}
                     </span>
                     <span>{item.title}</span>
                   </Link>

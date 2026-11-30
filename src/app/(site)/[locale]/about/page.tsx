@@ -9,7 +9,6 @@ import { getDictionary } from "@/lib/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getTeamGallery } from "@/lib/cms/org";
 import { getAboutContent } from "@/lib/cms/about";
-import { getPortfolioList } from "@/lib/cms/portfolio";
 
 export const dynamic = "force-dynamic";
 
@@ -40,16 +39,11 @@ export default async function AboutPage({
   const locale: Locale = rawLocale;
   const dict = getDictionary(locale);
   const { about } = dict;
-  const [teamGallery, content, portfolioItems] = await Promise.all([
+  const [teamGallery, content] = await Promise.all([
     getTeamGallery(),
     getAboutContent(),
-    getPortfolioList(),
   ]);
   const historyBody = content?.historyBody || about.historyBody;
-  const visionImage = teamGallery[0]?.image || content?.historyImage;
-  const addTechItems = portfolioItems.filter((item) => /add\s*tech|แอดเทค/i.test(item.client));
-  const addTechIpoImage = (addTechItems.find((item) => /ipo/i.test(item.title)) || addTechItems[0])?.image;
-  const missionImage = addTechIpoImage || teamGallery[1]?.image || teamGallery[0]?.image || content?.historyImage;
 
   return (
     <ContentSheet>
@@ -73,10 +67,10 @@ export default async function AboutPage({
               <br />นำไปสู่กุญแจแห่ง <strong>“ความสำเร็จ”</strong>
             </p>
           </div>
-          {visionImage && <div className={styles.valueImage}><Image src={visionImage} alt={about.visionTitle} fill sizes="(max-width: 700px) 88vw, 40vw" /></div>}
+          <div className={styles.valueImage}><Image src="/images/about/resilience-green-transparent.gif" alt={about.visionTitle} fill sizes="(max-width: 700px) 88vw, 40vw" unoptimized loading="eager" /></div>
         </article>
         <article className={`${styles.valueRow} ${styles.reverse}`} data-reveal data-reveal-repeat>
-          {missionImage && <div className={styles.valueImage}><Image src={missionImage} alt={about.missionTitle} fill sizes="(max-width: 700px) 88vw, 40vw" /></div>}
+          <div className={styles.valueImage}><Image src="/images/about/training-green-transparent.gif" alt={about.missionTitle} fill sizes="(max-width: 700px) 88vw, 40vw" unoptimized loading="eager" /></div>
           <div className={`${styles.valueCopy} ${styles.missionCopy}`}>
             <h2>{about.missionTitle}</h2>
             <p>

@@ -8,6 +8,7 @@ import styles from "./page.module.css";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getServiceList } from "@/lib/cms/services";
+import { getServiceIconAsset } from "@/lib/cms/serviceIcons";
 import type { Service } from "@/lib/dictionaries/types";
 
 export const dynamic = "force-dynamic";
@@ -121,7 +122,7 @@ export default async function ServicesPage({
             {orbitServices.map((service, index) => {
               const key = getServiceKey(service);
               const position = key ? orbitPositions[key] : [styles.orbitTop, styles.orbitLeftTop, styles.orbitRightTop, styles.orbitLeftBottom, styles.orbitRightBottom, styles.orbitBottom][index];
-              const icon = key ? serviceIcons[key] : serviceIcons.pr;
+              const icon = getServiceIconAsset(service) ?? serviceIcons[key ?? "pr"];
               return (
                 <Link
                   key={service.slug}
@@ -153,7 +154,7 @@ export default async function ServicesPage({
           <div className={styles.serviceGrid}>
             {cardServices.map((service, index) => {
               const key = getServiceKey(service);
-              const icon = key ? serviceIcons[key] : serviceIcons.pr;
+              const icon = getServiceIconAsset(service) ?? serviceIcons[key ?? "pr"];
               return (
                 <Link
                   key={service.slug}

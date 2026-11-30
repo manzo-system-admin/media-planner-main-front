@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import {
   addDoc,
@@ -13,28 +14,25 @@ import { getFirebaseDb } from "@/lib/firebase/client";
 import { getNextOrder, logActivity, softDeleteDoc } from "@/lib/admin/adminData";
 import AdminAlertModal, { type AdminAlertTone } from "@/components/admin/AdminAlertModal";
 import AdminConfirmModal from "@/components/admin/AdminConfirmModal";
-import MediaUploader from "@/components/admin/MediaUploader";
+import MultiImageUploader from "@/components/admin/MultiImageUploader";
 import RichTextEditor from "@/components/admin/RichTextEditor";
-import ServiceIcon, { SERVICE_ICON_KEYS } from "@/components/ServiceIcon";
 import { toText, toStringArray } from "@/lib/cms/types";
 import type { ServiceDoc } from "@/lib/cms/services";
-import type { GradientKey } from "@/lib/dictionaries/types";
+import {
+  getServiceIconKey,
+  SERVICE_ICON_ASSETS,
+  SERVICE_ICON_LABELS,
+} from "@/lib/cms/serviceIcons";
 import formStyles from "../../news/[id]/page.module.css";
 
-type FormState = Omit<ServiceDoc, "id"> & { icon: string };
-
-const GRADIENT_OPTIONS: { value: GradientKey; label: string }[] = [
-  { value: "purpleBlue", label: "ม่วง-น้ำเงิน" },
-  { value: "blueCyan", label: "น้ำเงิน-ฟ้า" },
-  { value: "greenYellow", label: "เขียว-เหลือง" },
-  { value: "orangeRed", label: "ส้ม-แดง" },
-];
+type FormState = Omit<ServiceDoc, "id"> & { icon: string; images: string[] };
 
 const EMPTY: FormState = {
   slug: "",
   gradient: "purpleBlue",
-  icon: "target",
+  icon: "ipo",
   image: "",
+  images: [],
   order: 0,
   title: "",
   summary: "",
@@ -119,13 +117,21 @@ export default function ServiceFormPage() {
       const snapshot = await getDoc(doc(getFirebaseDb(), "services", params.id));
       if (snapshot.exists()) {
         const data = snapshot.data();
+        const serviceIcon = getServiceIconKey({
+          icon: data.icon,
+          slug: data.slug,
+          title: toText(data.title),
+        });
         setForm({
           ...EMPTY,
           ...data,
+          images: toStringArray(data.images).length ? toStringArray(data.images) : data.image ? [data.image] : [],
+          image: toStringArray(data.images)[0] ?? data.image ?? "",
           title: toText(data.title),
           summary: toText(data.summary),
           description: toText(data.description),
           highlights: toStringArray(data.highlights),
+          icon: serviceIcon ?? "ipo",
         });
       }
       setLoading(false);
@@ -199,54 +205,44 @@ export default function ServiceFormPage() {
         </div>
 
         <div className={formStyles.field}>
-          <label className={formStyles.label}>สีไอคอน</label>
-          <select
-            className={formStyles.input}
-            value={form.gradient}
-            onChange={(e) => setForm({ ...form, gradient: e.target.value as GradientKey })}
-          >
-            {GRADIENT_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className={formStyles.field}>
           <label className={formStyles.label}>ไอคอน</label>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            {SERVICE_ICON_KEYS.map((key) => (
+            {(Object.keys(SERVICE_ICON_ASSETS) as Array<keyof typeof SERVICE_ICON_ASSETS>).map((key) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setForm({ ...form, icon: key })}
+                aria-label={`เลือกไอคอน ${SERVICE_ICON_LABELS[key]}`}
+                aria-pressed={form.icon === key}
+                title={SERVICE_ICON_LABELS[key]}
                 style={{
-                  padding: 0,
-                  border: form.icon === key ? "2px solid var(--grad-blue)" : "2px solid transparent",
+                  width: 54,
+                  height: 54,
+                  display: "grid",
+                  placeItems: "center",
+                  padding: 8,
+                  border: form.icon === key ? "2px solid var(--grad-green)" : "1px solid var(--border-color)",
                   borderRadius: 12,
-                  background: "none",
+                  background: "#17202c",
                   cursor: "pointer",
-                  lineHeight: 0,
                 }}
               >
-                <span style={{ display: "flex", padding: 6, borderRadius: 8 }}>
-                  <ServiceIcon icon={key} gradient={form.gradient} size={20} />
-                </span>
+                <Image src={SERVICE_ICON_ASSETS[key]} alt="" aria-hidden="true" width={32} height={32} style={{ objectFit: "contain" }} />
               </button>
             ))}
           </div>
         </div>
 
         <div className={formStyles.field}>
-          <label className={formStyles.label}>รูปภาพ</label>
-          <MediaUploader
-            value={form.image}
-            onChange={(url) => setForm({ ...form, image: url })}
+          <label className={formStyles.label}>รูปภาพประกอบบริการ</label>
+          <MultiImageUploader
+            values={form.images}
+            onChange={(images) => setForm({ ...form, images, image: images[0] ?? "" })}
             folder="services"
             accept="image/*"
-            label="อัปโหลดรูปภาพ"
+            label="อัปโหลดรูปภาพบริการ (เลือกได้หลายรูป)"
           />
+          <span style={{ color: "var(--text-muted)", font: "400 12px/1.6 var(--font-admin)" }}>รูปแรกจะเป็นภาพปกและเป็นรูปเริ่มต้นใน Carousel หน้าบ้าน จัดลำดับด้วยปุ่มลูกศรบนภาพได้</span>
         </div>
 
         <div className={formStyles.field}>

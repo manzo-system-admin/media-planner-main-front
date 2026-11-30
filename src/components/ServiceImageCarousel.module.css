@@ -1,0 +1,17 @@
+.carousel { position: absolute; inset: 0; }
+.stage { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; background: #121713; }
+.image { object-fit: cover; animation: imageEnter 280ms ease both; }
+.arrow { position: absolute; z-index: 1; top: 50%; display: grid; width: 40px; height: 40px; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.48); border-radius: 50%; color: #fff; background: rgba(0,0,0,.58); cursor: pointer; transform: translateY(-50%); transition: background-color 180ms ease, scale 180ms ease; }
+.arrow:hover { background: rgba(64,157,72,.95); scale: 1.06; }
+.arrow:focus-visible { outline: 2px solid #a2c443; outline-offset: 3px; }
+.arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.previous { left: 12px; }
+.next { right: 12px; }
+.pagination { position: absolute; z-index: 1; left: 50%; bottom: 9px; display: flex; align-items: center; justify-content: center; gap: 2px; transform: translateX(-50%); }
+.dot { display: grid; width: 18px; height: 18px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.dot::after { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.48); box-shadow: 0 1px 3px rgba(0,0,0,.45); content: ""; transition: background-color 180ms ease, scale 180ms ease; }
+.dot:hover::after, .dotActive::after { background: #fff; scale: 1.08; }
+.dot:focus-visible { outline: 2px solid #a2c443; outline-offset: 1px; }
+@keyframes imageEnter { from { opacity: .72; scale: 1.015; } to { opacity: 1; scale: 1; } }
+@media (max-width: 700px) { .arrow { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .image { animation: none; } .arrow, .dot::after { transition: none; } }

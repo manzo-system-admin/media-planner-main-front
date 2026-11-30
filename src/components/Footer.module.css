@@ -16,16 +16,15 @@
 }
 .topRow { display: flex; min-height: 43px; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; min-width: 0; align-items: center; color: #f8f8f5; }
-.brand img { display: block; width: 54px; height: 38px; object-fit: fill; }
-.brand span { margin: 8px 0 0 -5px; font: 400 10px/1 var(--font-heading); letter-spacing: .015em; white-space: nowrap; }
+.brand img { display: block; width: clamp(116px, 11vw, 150px); height: auto; max-height: 34px; object-fit: contain; }
 .bottom { display: flex; min-height: 28px; align-items: flex-end; justify-content: space-between; gap: 24px; color: #a8adaa; font: 400 8px/1.5 var(--font-heading); }
 .links { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
 .links a, .companyMeta span { transition: color .2s ease; }
 .links a:hover { color: #fff; }
 .companyMeta { display: flex; align-items: center; justify-content: flex-end; gap: 18px; white-space: nowrap; }
 .socials { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
-.socialIcon { width: 27px; height: 27px; box-sizing: border-box; display: grid; place-items: center; color: #f8f8f5; border: 1px solid rgba(255,255,255,.78); border-radius: 50%; transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease; }
-.socialIcon:hover { color: #071923; background: #fff; border-color: #fff; transform: translateY(-2px); }
+.socialIcon { width: 27px; height: 27px; box-sizing: border-box; display: grid; place-items: center; color: #111; background: #fff; border: 1px solid #fff; border-radius: 50%; transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
+.socialIcon:hover { background: #e8ece9; border-color: #e8ece9; transform: translateY(-2px); }
 .socialIcon svg { width: 12px; height: 12px; }
 @media(max-width: 720px) {
   .footer { min-height: auto; padding: 12px 22px 15px; }
@@ -35,8 +34,7 @@
 }
 @media(max-width: 380px) {
   .footer { padding-inline: 16px; }
-  .brand img { width: 48px; height: 34px; }
-  .brand span { font-size: 9px; }
+  .brand img { width: 126px; max-height: 30px; }
   .socials { gap: 6px; }
   .socialIcon { width: 25px; height: 25px; }
 }

@@ -18,6 +18,7 @@ export type ServiceDoc = {
   gradient: GradientKey;
   icon?: string;
   image: string;
+  images?: string[];
   order?: number;
   title: string;
   summary: string;
@@ -28,6 +29,9 @@ export type ServiceDoc = {
 
 function toService(id: string, data: FirebaseFirestore.DocumentData): Service {
   const doc = data as Omit<ServiceDoc, "id">;
+  const images = toStringArray(doc.images);
+  const legacyImage = toText(doc.image);
+  const serviceImages = images.length ? images : legacyImage ? [legacyImage] : [];
   return {
     slug: doc.slug,
     title: toText(doc.title),
@@ -35,7 +39,8 @@ function toService(id: string, data: FirebaseFirestore.DocumentData): Service {
     description: toText(doc.description),
     gradient: doc.gradient,
     icon: doc.icon ?? LEGACY_SLUG_ICONS[doc.slug] ?? "star",
-    image: doc.image,
+    image: serviceImages[0] ?? legacyImage,
+    images: serviceImages,
     highlights: toStringArray(doc.highlights),
   };
 }

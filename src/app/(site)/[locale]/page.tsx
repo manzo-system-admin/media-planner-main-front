@@ -9,21 +9,13 @@ import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getServiceList } from "@/lib/cms/services";
 import { getClients, getTeamGallery } from "@/lib/cms/org";
 import ServiceIcon from "@/components/ServiceIcon";
+import { getServiceIconAsset } from "@/lib/cms/serviceIcons";
 import HeroCarousel from "@/components/HeroCarousel";
 import HomeScrollTransition from "@/components/HomeScrollTransition";
 import { getHeroSlides } from "@/lib/cms/homepage";
 import type { CSSProperties } from "react";
 
 export const dynamic = "force-dynamic";
-
-const HOME_SERVICE_ICONS: Record<string, string> = {
-  "ipo-service": "/images/service-icons/deployed_code_account.png",
-  "pr-consultant": "/images/service-icons/support_agent.png",
-  "website-service": "/images/service-icons/language.png",
-  "vdo-corporate": "/images/service-icons/play_circle.png",
-  "ir-services": "/images/service-icons/android_cell_4_bar.png",
-  "portrait-photography": "/images/service-icons/photo_camera_back.png",
-};
 
 const HOME_SERVICE_POSITIONS: Record<string, string> = {
   "ipo-service": styles.serviceNodeIpo,
@@ -162,7 +154,7 @@ export default async function HomePage({
           >
             {services.slice(0, 6).map((service) => {
               const slug = service.slug.toLowerCase();
-              const iconSrc = HOME_SERVICE_ICONS[slug];
+              const iconSrc = getServiceIconAsset(service);
               return (
                 <Link
                   key={service.slug}

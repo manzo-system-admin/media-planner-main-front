@@ -34,14 +34,13 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
     <header className={`${styles.header} ${!scrolled && !menuOpen ? styles.overHero : styles.light}`}>
       <Link href={localePrefix} className={styles.logoLink} onClick={() => setMenuOpen(false)}>
         <Image
-          src="/images/site-wordmark-white.png"
-          alt="Media"
-          width={142}
-          height={98}
+          src="/images/media-planner-wordmark-ci.png"
+          alt="Media Planner"
+          width={665}
+          height={154}
           className={styles.logo}
           priority
         />
-        <span className={styles.wordmark}>PLANNER</span>
       </Link>
 
       <button

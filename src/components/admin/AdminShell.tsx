@@ -101,11 +101,8 @@ export default function AdminShell({
       {menuOpen && <button type="button" className={styles.menuBackdrop} aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)} />}
       <aside ref={sidebarRef} className={`${styles.sidebar} ${menuOpen ? styles.sidebarOpen : ""}`} id="admin-navigation">
         <div className={styles.brand}>
-          <span className={styles.logoBadge}>
-            <Image src="/images/site-wordmark-white.png" alt="Media" width={142} height={98} className={styles.logoImg} />
-          </span>
           <span className={styles.brandText}>
-            <span className={styles.brandName}>PLANNER</span>
+            <Image src="/images/media-planner-wordmark-ci.png" alt="Media Planner" width={665} height={154} className={styles.logoImg} />
             <span className={styles.brandSub}>Backoffice</span>
           </span>
         </div>
@@ -141,6 +138,10 @@ export default function AdminShell({
           </button>
         </header>
         <main className={styles.content}>{children}</main>
+        <footer className={styles.footer}>
+          <Image src="/images/media-planner-wordmark-ci.png" alt="Media Planner" width={665} height={154} className={styles.footerLogo} />
+          <span>Backoffice</span>
+        </footer>
       </div>
     </div>
   );

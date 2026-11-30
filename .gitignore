@@ -47,6 +47,7 @@ next-env.d.ts
 
 # local build and working artifacts
 /tmp/
+tmp*/
 /logo-review/
 /.codex-finalizer/
 /manual-server*.log

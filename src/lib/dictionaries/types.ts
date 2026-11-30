@@ -11,6 +11,8 @@ export type Service = {
   gradient: GradientKey;
   icon: string;
   image: string;
+  /** Additional service detail images; `image` remains the legacy cover field. */
+  images?: string[];
   highlights: string[];
 };
 
